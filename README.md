@@ -1,2 +1,69 @@
-# core-konfection
-core an understatement.
+# core konfection
+
+`core konfection` is the development and operations repository behind **core**, a men’s underwear brand built around personal style, body confidence and the idea that underwear can become a quiet form of communication.
+
+## Brand hierarchy
+
+| Layer | Name | Usage |
+|---|---|---|
+| Consumer brand | `core` | Logo, products, website, social media, campaigns, visible packaging |
+| Brand signature | `an understatement.` | Select campaigns, homepage, packaging interiors, editorial communication |
+| Company / operations | `core konfection` | GitHub, suppliers, investors, invoices, contracts, corporate email, legal notices |
+| Legal-name draft | `Core Konfection Tekstil ve Elektronik Ticaret Limited Şirketi` | Pending legal and registry validation |
+
+Primary Turkish proposition:
+
+> **Stil içeriden başlar.**
+
+Brand signature:
+
+> **an understatement.**
+
+## The Second Line System
+
+The first line is always `core`. A second line appears beneath it as a product world, mood, invitation, reply or private message.
+
+```text
+core
+moon
+```
+
+```text
+core
+ready
+```
+
+The system should be discovered rather than explained every time.
+
+## Product worlds
+
+- `core` — refined everyday main collection
+- `core drop` — accessible, young and streetwear-influenced
+- `core move` — active and performance-focused
+- `core moon` — sensual, cinematic and night-oriented
+- `core rare` — limited quiet-luxury halo products
+- `core for us` — gifting, pairing and personal-message experience
+
+## Launch objective
+
+The working plan targets controlled first sales during week three of a four-week programme. No public launch date will be announced until product, stock, payments, shipping, returns, customer support, size guidance and legal pages are genuinely ready.
+
+## Repository language
+
+The operating language of this repository is English. Customer-facing copy is maintained separately under `content/tr/` and `content/en/`.
+
+## Start here
+
+1. Read `AGENTS.md`
+2. Review `docs/brand/brand-foundation.md`
+3. Review `ROADMAP.md`
+4. Check `docs/project/launch-readiness-checklist.md`
+5. Record approved decisions in `DECISIONS.md`
+
+## Status labels
+
+- **Approved** — confirmed
+- **Draft** — working material
+- **Assumption** — placeholder requiring validation
+- **Pending decision** — decision required
+- **Future concept** — not required for first launch

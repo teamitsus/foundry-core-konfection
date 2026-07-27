@@ -1,0 +1,11 @@
+id,workstream,task,status,priority,owner,dependency,deadline,completion_criteria
+T-001,brand,Approve final wordmark direction,open,critical,Founder,,Week 1,Approved logo files and usage decision
+T-002,legal,Check trademark and company-name availability,open,critical,Founder/Legal,,Week 1,Written search outcome and filing recommendation
+T-003,product,Choose launch supply model,open,critical,Founder,,Week 1,Decision recorded in DECISIONS.md
+T-004,sourcing,Contact first supplier set,open,critical,Founder,T-003,Week 1,At least 3 complete supplier responses
+T-005,product,Approve launch assortment,open,critical,Founder,T-004,Week 1,Launch SKU list approved
+T-006,ecommerce,Select platform,open,high,Founder,,Week 1,Platform decision recorded
+T-007,operations,Define returns and hygiene workflow,open,critical,Operations/Legal,,Week 2,Reviewed process and customer copy
+T-008,ecommerce,Complete test checkout,open,critical,Development,T-006,Week 2,Successful payment and refund test
+T-009,operations,Complete test shipment,open,critical,Operations,,Week 2,Parcel delivered with tracking
+T-010,launch,Run end-to-end test order,open,critical,Founder,T-005|T-008|T-009,Week 3,All launch gates passed

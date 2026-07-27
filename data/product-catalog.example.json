@@ -1,0 +1,15 @@
+{
+  "products": [
+    {
+      "sku": "CORE-001",
+      "brand": "core",
+      "world": "core",
+      "second_line": null,
+      "cut": "trunk",
+      "status": "draft",
+      "sizes": [],
+      "colours": [],
+      "price_try": null
+    }
+  ]
+}
