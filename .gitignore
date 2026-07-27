@@ -5,6 +5,8 @@ node_modules/
 dist/
 build/
 .next/
+out/
+*.tsbuildinfo
 .cache/
 coverage/
 .DS_Store

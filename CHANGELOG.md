@@ -29,3 +29,11 @@
 - Machine-readable non-production digital-edition schema and fixture
 - Dependency-free repository validation script
 - GitHub Actions checks for repository quality and digital safety boundaries
+
+### Added — Local website preview
+- Static-export-ready Next.js 15 website under `apps/web`
+- Turkish-first and English-secondary landing content
+- Accessible Second Line reveal interaction
+- Explicit opt-in, low-volume two-beat heartbeat control
+- Responsive and reduced-motion behavior
+- Local static-output validation with no email capture, analytics or payment forms

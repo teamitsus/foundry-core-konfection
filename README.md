@@ -97,3 +97,10 @@ node scripts/validate-repository.mjs all
 ```
 
 The checks validate repository structure, task data, local documentation links, locale parity and the digital safety boundary. They do not deploy or connect to production services.
+
+## Local website preview
+
+The first consumer-facing `core` preview lives in [`apps/web`](apps/web/README.md).
+It is a static-export-ready Next.js 15 application with Turkish and English
+content, an accessible Second Line interaction and an explicit opt-in heartbeat.
+It does not collect customer data and is not approved for public deployment.
