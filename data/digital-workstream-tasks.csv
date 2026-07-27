@@ -9,3 +9,8 @@ D-007,security,Complete threat model,in_progress,critical,Codex,D-006,Stage 1,Th
 D-008,redemption,Prototype redemption state machine,in_progress,critical,Codex,D-002|D-006,Stage 1,Duplicate redemption prevented in automated tests
 D-009,payments,Research provider compatibility,open,critical,Codex/Founder,D-001,Stage 0,Provider questions and supported sandbox flow documented
 D-010,github,Open draft PR for digital architecture,in_progress,high,Codex,D-001|D-003|D-006|D-007,Stage 0,Reviewable PR with passing checks and no live production features
+D-011,collaboration,Prototype Core Council relay and shared digest,in_progress,high,Codex,,Stage 0,Local dry-run proves shared awareness and single-agent responsibility routing
+D-012,workspace,Create restricted CORE Council Google Chat space,open,high,Founder/Codex,D-011,Stage 0,Room history membership and threaded conversation settings verified
+D-013,github,Configure Copilot and Codex task routing,open,medium,Codex,D-011|D-012,Stage 1,Dry-run GitHub payload approved before any agent task is created
+D-014,security,Approve Council identity privacy retention and budget controls,open,critical,Founder/Codex,D-011,Stage 0,Written approval covers access data classes retention secrets and spending limits
+D-015,collaboration,Connect external model adapters one at a time,blocked,high,Codex,D-014,Stage 1,Each adapter passes privacy cost routing and failure-mode tests

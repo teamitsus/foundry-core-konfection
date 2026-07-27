@@ -29,3 +29,11 @@
 - Machine-readable non-production digital-edition schema and fixture
 - Dependency-free repository validation script
 - GitHub Actions checks for repository quality and digital safety boundaries
+
+### Added — Core Council prototype
+- Local-only shared-room web interface
+- Mention-based responsibility routing with universal digest visibility
+- Deterministic long-message summaries
+- Dry-run Copilot and Codex GitHub task payloads
+- Council architecture and Google Chat bootstrap notes
+- Automated relay tests in repository quality CI
