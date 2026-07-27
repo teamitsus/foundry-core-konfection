@@ -36,3 +36,9 @@ Never commit passwords, API keys, access tokens, payment credentials, customer d
 4. Mark uncertainty as Draft, Assumption, Pending decision or Future concept.
 5. For major tasks define objective, owner, dependencies, deadline and completion criteria.
 6. End each work session with completed work, open tasks, blockers, risks and next three actions.
+
+## Digital workstream ownership
+
+Codex may own the digital, GitHub, e-commerce and redeemable-edition planning workstream under the boundaries defined in `CODEX_HANDOFF.md`.
+
+Do not enable a live digital-asset sale, mint, payment or redemption flow without a separately approved decision and professional review.

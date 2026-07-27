@@ -33,3 +33,13 @@
 - `marketing/content-pillars.md`
 - `marketing/prelaunch-content-calendar.md`
 - `marketing/copy-exploration.md`
+
+## Digital funding and ownership
+- [Codex handoff](../CODEX_HANDOFF.md)
+- [Workstream ownership](project/workstream-ownership.md)
+- [Redeemable edition strategy](funding/redeemable-edition-strategy.md)
+- [Campaign readiness](funding/campaign-readiness-checklist.md)
+- [Architecture options](web3/architecture-options.md)
+- [Redemption state machine](web3/redemption-state-machine.md)
+- [Implementation stages](web3/implementation-stages.md)
+- [Professional review questions](legal/redeemable-digital-edition-questions.md)

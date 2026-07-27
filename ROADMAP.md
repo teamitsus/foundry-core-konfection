@@ -46,3 +46,26 @@
 - [ ] Run small acquisition tests
 - [ ] Decide restock, revisions and wider launch timing
 - [ ] Plan the next drop or second-line activation
+
+## Parallel digital funding exploration
+
+This track runs in parallel and must not block physical product validation.
+
+### Research and architecture
+- [ ] Compare off-chain, custodial and customer-wallet options
+- [ ] Define redemption entitlement
+- [ ] Define campaign economics
+- [ ] Review legal, tax, accounting and payment implications
+- [ ] Prototype account and collection experience
+- [ ] Prototype redemption state machine
+- [ ] Complete threat model
+
+### Approval gate
+- [ ] Product capacity validated
+- [ ] Redemption terms approved
+- [ ] Legal review complete
+- [ ] Accounting treatment complete
+- [ ] Payment path approved
+- [ ] Founder decision recorded
+
+No live campaign may open before this gate.
