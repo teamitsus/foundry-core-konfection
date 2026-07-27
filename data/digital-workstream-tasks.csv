@@ -1,0 +1,11 @@
+id,workstream,task,status,priority,owner,dependency,deadline,completion_criteria
+D-001,architecture,Compare digital edition architecture options,review,critical,Codex,,Stage 0,Draft recommendation with risks and reversible reference architecture
+D-002,funding,Define exact physical redemption entitlement,open,critical,Founder/Product,,Stage 0,Approved entitlement recorded
+D-003,legal,Prepare professional review question pack,review,critical,Codex,D-001,Stage 0,Complete legal tax accounting question list ready for professional review
+D-004,economics,Build campaign liability and cash model,open,critical,Founder/Finance,D-002,Stage 0,Maximum liability and use of funds calculated
+D-005,ux,Prototype campaign page and account journey,open,high,Codex,D-001,Stage 1,Non-production clickable flow
+D-006,data,Define data model and API boundaries,review,high,Codex,D-001,Stage 0,Reviewed schema fixture and API contracts
+D-007,security,Complete threat model,in_progress,critical,Codex,D-006,Stage 1,Threats controls and incident paths documented and tested
+D-008,redemption,Prototype redemption state machine,in_progress,critical,Codex,D-002|D-006,Stage 1,Duplicate redemption prevented in automated tests
+D-009,payments,Research provider compatibility,open,critical,Codex/Founder,D-001,Stage 0,Provider questions and supported sandbox flow documented
+D-010,github,Open draft PR for digital architecture,in_progress,high,Codex,D-001|D-003|D-006|D-007,Stage 0,Reviewable PR with passing checks and no live production features

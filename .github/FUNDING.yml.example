@@ -1,0 +1,9 @@
+# Rename this file to FUNDING.yml only after:
+# - an approved campaign URL exists,
+# - legal and commercial review is complete,
+# - the campaign is genuinely live.
+#
+# GitHub is not expected to be the primary funding channel.
+
+custom:
+  - "https://REPLACE-WITH-APPROVED-CAMPAIGN-URL"

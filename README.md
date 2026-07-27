@@ -67,3 +67,33 @@ The operating language of this repository is English. Customer-facing copy is ma
 - **Assumption** — placeholder requiring validation
 - **Pending decision** — decision required
 - **Future concept** — not required for first launch
+
+## Digital funding exploration
+
+The team is exploring a limited redeemable digital edition as a possible funding path for the first physical release.
+
+Working creative territory:
+
+```text
+core
+underwritten.
+```
+
+This is an exploration, not an active sale.
+
+See:
+
+- [`CODEX_HANDOFF.md`](CODEX_HANDOFF.md)
+- [`docs/funding/redeemable-edition-strategy.md`](docs/funding/redeemable-edition-strategy.md)
+- [`docs/web3/architecture-options.md`](docs/web3/architecture-options.md)
+- [`docs/legal/redeemable-digital-edition-questions.md`](docs/legal/redeemable-digital-edition-questions.md)
+
+## Repository checks
+
+Run the same dependency-free checks used by GitHub Actions:
+
+```powershell
+node scripts/validate-repository.mjs all
+```
+
+The checks validate repository structure, task data, local documentation links, locale parity and the digital safety boundary. They do not deploy or connect to production services.

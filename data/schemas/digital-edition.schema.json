@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://core.example/schemas/digital-edition.schema.json",
+  "title": "core non-production digital edition fixture",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "environment",
+    "edition",
+    "entitlement",
+    "collectible",
+    "redemption",
+    "privacy"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "environment": {
+      "enum": [
+        "local",
+        "test",
+        "sandbox"
+      ]
+    },
+    "edition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "code",
+        "name",
+        "total_supply",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "total_supply": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "review",
+            "approved",
+            "closed"
+          ]
+        }
+      }
+    },
+    "entitlement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "eligible_product_scope",
+        "transferability",
+        "redemption_policy_version"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "eligible_product",
+            "fixed_value",
+            "specific_sku"
+          ]
+        },
+        "eligible_product_scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "transferability": {
+          "const": "disabled"
+        },
+        "redemption_policy_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "collectible": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "serial_number",
+        "state",
+        "on_chain"
+      ],
+      "properties": {
+        "serial_number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "state": {
+          "enum": [
+            "pending",
+            "issued",
+            "claimable",
+            "suspended",
+            "consumed",
+            "expired",
+            "cancelled"
+          ]
+        },
+        "on_chain": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "chain",
+                "contract",
+                "token_id"
+              ],
+              "properties": {
+                "chain": {
+                  "type": "string"
+                },
+                "contract": {
+                  "type": "string"
+                },
+                "token_id": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "redemption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "product_selection"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "not_started",
+            "selection_pending",
+            "inventory_reserved",
+            "confirmed",
+            "fulfilling",
+            "fulfilled",
+            "failed",
+            "support_hold",
+            "cancelled"
+          ]
+        },
+        "product_selection": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contains_personal_data",
+        "public_metadata_fields"
+      ],
+      "properties": {
+        "contains_personal_data": {
+          "const": false
+        },
+        "public_metadata_fields": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "name",
+              "description",
+              "image",
+              "edition",
+              "serial_number",
+              "issue_year",
+              "creative_state"
+            ]
+          },
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}

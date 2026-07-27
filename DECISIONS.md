@@ -47,3 +47,27 @@ Target controlled sales in week three. Do not announce a public launch date unti
 **Status:** Future concept
 
 Recognised future directions: `core s*cr*ts`, sequential unlocks, hidden second-line reveals, digital collectibles/digital twins, customer wallet and `Today’s Line`.
+
+---
+
+## ADR-008 — Redeemable digital edition exploration
+
+**Date:** 2026-07-27
+**Status:** Exploration / Pending validation
+
+### Direction
+
+Explore a limited digital edition that may be redeemable for an eligible product from the first physical `core` release.
+
+Working creative line:
+
+`underwritten.`
+
+### Constraints
+
+- Not an approved public sale
+- Not an investment product
+- No promise of appreciation or financial return
+- No production minting, payment or transfer before professional review
+- Physical entitlement and customer terms must be explicit
+- Technology must remain secondary to the physical product
