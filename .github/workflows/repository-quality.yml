@@ -33,3 +33,6 @@ jobs:
 
       - name: Validate repository
         run: node scripts/validate-repository.mjs structure
+
+      - name: Test Core Council relay
+        run: node --test apps/core-council/test/*.test.mjs

@@ -49,3 +49,5 @@
 
 ## Technical operations
 - [Repository automation](technical/repository-automation.md)
+- [Core Council architecture](technical/core-council-architecture.md)
+- [Google Chat bootstrap](operations/google-chat-bootstrap.md)

@@ -97,3 +97,9 @@ node scripts/validate-repository.mjs all
 ```
 
 The checks validate repository structure, task data, local documentation links, locale parity and the digital safety boundary. They do not deploy or connect to production services.
+
+## Core Council prototype
+
+The local-only collaboration relay prototype lives in [`apps/core-council`](apps/core-council/README.md).
+
+It demonstrates shared awareness, explicit responsibility assignment, bounded summaries and dry-run GitHub task payloads without calling Google, GitHub or external model APIs.

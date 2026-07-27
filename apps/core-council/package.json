@@ -1,0 +1,14 @@
+{
+  "name": "@core/core-council",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Local-only collaboration relay prototype for core.",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

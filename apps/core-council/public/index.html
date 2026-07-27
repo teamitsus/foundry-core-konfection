@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A local dry-run of the shared collaboration room for core."
+    />
+    <title>core — council</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div>
+        <p class="wordmark">core</p>
+        <p class="signature">council.</p>
+      </div>
+      <div class="status" aria-label="Prototype status">
+        <span class="status-dot" aria-hidden="true"></span>
+        local dry-run
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="conversation" aria-labelledby="conversation-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">shared room</p>
+            <h1 id="conversation-title">Visible to everyone. Owned by one.</h1>
+          </div>
+          <p class="counter" id="message-count">0 messages</p>
+        </div>
+
+        <div class="messages" id="messages" aria-live="polite">
+          <div class="empty-state">
+            <p>No messages yet.</p>
+            <p>Post an update without a mention, or assign responsibility with an agent mention.</p>
+          </div>
+        </div>
+
+        <form class="composer" id="composer">
+          <label for="message">Message</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="4"
+            maxlength="20000"
+            placeholder="Share an update. Mention an agent only when a response or task is required."
+            required
+          ></textarea>
+          <div class="mention-row" aria-label="Insert an agent mention">
+            <button type="button" data-mention="@gpt">@gpt</button>
+            <button type="button" data-mention="@gemini">@gemini</button>
+            <button type="button" data-mention="@grok">@grok</button>
+            <button type="button" data-mention="@codex">@codex</button>
+            <button type="button" data-mention="@copilot">@copilot</button>
+          </div>
+          <div class="composer-actions">
+            <p id="form-status" role="status"></p>
+            <button class="send-button" type="submit">Post to council</button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="context" aria-label="Council context">
+        <section>
+          <p class="eyebrow">shared digest</p>
+          <div id="digest" class="digest">
+            <p class="muted">Updates appear here without waking every agent.</p>
+          </div>
+        </section>
+
+        <section>
+          <p class="eyebrow">responsibility</p>
+          <div id="agents" class="agents"></div>
+        </section>
+
+        <section>
+          <p class="eyebrow">latest route</p>
+          <div id="route" class="route">
+            <p class="muted">No agent task prepared.</p>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </body>
+</html>
