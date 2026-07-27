@@ -1,0 +1,35 @@
+{
+  "schema_version": "0.1.0",
+  "environment": "local",
+  "edition": {
+    "id": "edition_underwritten_draft",
+    "code": "UNDERWRITTEN_DRAFT",
+    "name": "core underwritten. exploration",
+    "total_supply": 100,
+    "status": "draft"
+  },
+  "entitlement": {
+    "type": "eligible_product",
+    "eligible_product_scope": "Pending founder and physical-product approval",
+    "transferability": "disabled",
+    "redemption_policy_version": "draft-0"
+  },
+  "collectible": {
+    "serial_number": 1,
+    "state": "pending",
+    "on_chain": null
+  },
+  "redemption": {
+    "state": "not_started",
+    "product_selection": null
+  },
+  "privacy": {
+    "contains_personal_data": false,
+    "public_metadata_fields": [
+      "name",
+      "edition",
+      "serial_number",
+      "creative_state"
+    ]
+  }
+}

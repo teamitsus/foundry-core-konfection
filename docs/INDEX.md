@@ -40,6 +40,12 @@
 - [Redeemable edition strategy](funding/redeemable-edition-strategy.md)
 - [Campaign readiness](funding/campaign-readiness-checklist.md)
 - [Architecture options](web3/architecture-options.md)
+- [Off-chain reference architecture](web3/off-chain-reference-architecture.md)
+- [API boundaries](web3/api-boundaries.md)
 - [Redemption state machine](web3/redemption-state-machine.md)
+- [Digital edition data model](web3/data-model.md)
 - [Implementation stages](web3/implementation-stages.md)
 - [Professional review questions](legal/redeemable-digital-edition-questions.md)
+
+## Technical operations
+- [Repository automation](technical/repository-automation.md)

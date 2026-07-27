@@ -21,3 +21,11 @@
 - Implementation stages
 - Professional legal/tax/accounting review questions
 - Inactive GitHub funding configuration example
+
+### Added — Digital architecture and repository automation
+- Off-chain entitlement reference architecture
+- Separate purchase, entitlement and redemption state machines
+- Draft API boundaries and expanded data model
+- Machine-readable non-production digital-edition schema and fixture
+- Dependency-free repository validation script
+- GitHub Actions checks for repository quality and digital safety boundaries

@@ -1,6 +1,6 @@
 # Redeemable Digital Edition Strategy
 
-**Status:** Exploration  
+**Status:** Exploration
 **Not approved for public sale**
 
 ## Objective

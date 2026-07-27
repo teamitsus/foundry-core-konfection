@@ -87,3 +87,13 @@ See:
 - [`docs/funding/redeemable-edition-strategy.md`](docs/funding/redeemable-edition-strategy.md)
 - [`docs/web3/architecture-options.md`](docs/web3/architecture-options.md)
 - [`docs/legal/redeemable-digital-edition-questions.md`](docs/legal/redeemable-digital-edition-questions.md)
+
+## Repository checks
+
+Run the same dependency-free checks used by GitHub Actions:
+
+```powershell
+node scripts/validate-repository.mjs all
+```
+
+The checks validate repository structure, task data, local documentation links, locale parity and the digital safety boundary. They do not deploy or connect to production services.

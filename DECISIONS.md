@@ -52,7 +52,7 @@ Recognised future directions: `core s*cr*ts`, sequential unlocks, hidden second-
 
 ## ADR-008 — Redeemable digital edition exploration
 
-**Date:** 2026-07-27  
+**Date:** 2026-07-27
 **Status:** Exploration / Pending validation
 
 ### Direction

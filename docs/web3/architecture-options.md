@@ -60,8 +60,20 @@
 - transfer/redemption disputes
 - payment and refund complexity
 
-## Provisional technical bias
+## Codex technical recommendation
 
-Start with the least irreversible architecture.
+**Recommendation status:** Draft; pending founder, legal, payment and accounting approval
 
-No final recommendation is approved until legal, payment, accounting and customer-experience review.
+Begin with Option A. Validate the account, collection and physical-redemption experience using an off-chain entitlement ledger. Keep a future on-chain adapter isolated and disabled.
+
+This recommendation:
+
+- minimises customer friction
+- keeps refunds and recovery operationally understandable
+- avoids committing to a chain or custody provider
+- allows physical liability to be tested before irreversible issuance
+- preserves a later Option B path if evidence justifies it
+
+The proposed component and trust boundaries are documented in [off-chain-reference-architecture.md](off-chain-reference-architecture.md).
+
+No production implementation is approved until legal, payment, accounting and customer-experience review is complete and the decision is recorded in `DECISIONS.md`.
