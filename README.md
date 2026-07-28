@@ -100,6 +100,8 @@ The checks validate repository structure, task data, local documentation links, 
 
 ## Core Council prototype
 
-The local-only collaboration relay prototype lives in [`apps/core-council`](apps/core-council/README.md).
+The localhost-only collaboration relay lives in [`apps/core-council`](apps/core-council/README.md).
 
-It demonstrates shared awareness, explicit responsibility assignment, bounded summaries and dry-run GitHub task payloads without calling Google, GitHub or external model APIs.
+It provides shared awareness, explicit responsibility assignment, bounded summaries and dry-run
+GitHub task payloads. An opt-in server-side Gemini adapter can return real `@gemini` responses;
+Google Chat ingress, GitHub writes and the other model adapters remain disabled.

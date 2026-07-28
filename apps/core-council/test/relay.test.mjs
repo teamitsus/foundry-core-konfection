@@ -83,3 +83,29 @@ test("only an explicit approval creates a decision", () => {
   assert.equal(decision.approvedBy, "Koray");
   assert.equal(store.snapshot().decisions.length, 1);
 });
+
+test("agent responses stay visible without creating another route", () => {
+  const store = new CouncilStore();
+  const assignedMessage = store.postMessage({
+    text: "@gemini Review the launch checklist.",
+  });
+  store.updateRoute({
+    messageId: assignedMessage.id,
+    agentKey: "gemini",
+    patch: { mode: "live", status: "completed" },
+  });
+  const response = store.recordAgentResponse({
+    agentKey: "gemini",
+    text: "Kontrol listesi güncel.",
+    inReplyTo: assignedMessage.id,
+    provider: "gemini-api",
+    model: "gemini-test",
+    usage: { totalTokens: 18 },
+  });
+
+  assert.equal(response.responsePolicy, "agent-response");
+  assert.equal(response.routes.length, 0);
+  assert.deepEqual(response.visibleTo, Object.keys(AGENTS));
+  assert.equal(response.inReplyTo, assignedMessage.id);
+  assert.equal(store.snapshot().awareness.gemini.willRespond, true);
+});

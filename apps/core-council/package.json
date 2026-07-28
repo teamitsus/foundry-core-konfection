@@ -5,10 +5,13 @@
   "type": "module",
   "description": "Local-only collaboration relay prototype for core.",
   "scripts": {
-    "start": "node src/server.mjs",
+    "start": "node --env-file-if-exists=../../.env.local src/server.mjs",
     "test": "node --test test/*.test.mjs"
   },
   "engines": {
     "node": ">=22"
+  },
+  "dependencies": {
+    "@google/genai": "2.13.0"
   }
 }

@@ -122,6 +122,7 @@ export function createRoutePreview(message) {
         adapter: agent.adapter,
         mode: "dry-run",
         action: "prepare-github-task",
+        status: "preview",
         payload: {
           repository: SOURCE_REGISTRY.code.replace("GitHub / ", ""),
           title: issueTitle(message.summary),
@@ -151,6 +152,7 @@ export function createRoutePreview(message) {
       adapter: agent.adapter,
       mode: "disabled",
       action: "external-model-call",
+      status: "blocked",
       payload: {
         messageId: message.id,
         fullText: message.text,
@@ -218,6 +220,60 @@ export class CouncilStore {
     return message;
   }
 
+  recordAgentResponse({
+    agentKey,
+    text,
+    inReplyTo,
+    thread = "general",
+    provider,
+    model,
+    usage,
+    now = new Date(),
+    id = crypto.randomUUID(),
+  }) {
+    const agent = AGENTS[agentKey];
+    if (!agent) {
+      throw new RangeError("Unknown agent.");
+    }
+
+    const message = createMessageEnvelope({
+      author: agent.label,
+      text,
+      thread,
+      now,
+      id,
+    });
+
+    Object.assign(message, {
+      agentKey,
+      assignedAgents: [],
+      decisionRequested: false,
+      inReplyTo,
+      model,
+      provider,
+      responsePolicy: "agent-response",
+      routes: [],
+      usage,
+    });
+    this.messages.push(message);
+    return message;
+  }
+
+  updateRoute({ messageId, agentKey, patch }) {
+    const message = this.messages.find((candidate) => candidate.id === messageId);
+    if (!message) {
+      throw new RangeError("Message not found.");
+    }
+
+    const route = message.routes.find((candidate) => candidate.agent === agentKey);
+    if (!route) {
+      throw new RangeError("Agent route not found.");
+    }
+
+    Object.assign(route, patch);
+    return route;
+  }
+
   approveDecision({ messageId, approvedBy = "Koray", now = new Date() }) {
     const message = this.messages.find((candidate) => candidate.id === messageId);
     if (!message) {
@@ -242,7 +298,9 @@ export class CouncilStore {
   }
 
   snapshot() {
-    const latest = this.messages.at(-1);
+    const latest = [...this.messages]
+      .reverse()
+      .find((message) => message.responsePolicy !== "agent-response");
     const awareness = Object.fromEntries(
       agentKeys.map((agentKey) => [
         agentKey,

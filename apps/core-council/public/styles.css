@@ -162,6 +162,13 @@ h1 {
   border-bottom: 1px solid var(--line);
 }
 
+.message-card.agent-response {
+  margin-top: 0.65rem;
+  padding: 1rem;
+  border-left: 3px solid var(--accent);
+  background: rgba(139, 30, 63, 0.045);
+}
+
 .message-meta,
 .agent-heading {
   display: flex;
@@ -340,6 +347,11 @@ textarea:focus {
 
 .route-title {
   color: var(--ink) !important;
+}
+
+.route-error {
+  color: var(--accent) !important;
+  font-weight: 650;
 }
 
 @media (max-width: 860px) {

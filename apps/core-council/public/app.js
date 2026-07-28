@@ -6,6 +6,7 @@ const route = document.querySelector("#route");
 const composer = document.querySelector("#composer");
 const messageInput = document.querySelector("#message");
 const formStatus = document.querySelector("#form-status");
+const runtimeStatus = document.querySelector("#runtime-status");
 
 function element(tagName, className, text) {
   const node = document.createElement(tagName);
@@ -33,7 +34,10 @@ function renderMessages(state) {
   }
 
   for (const message of state.messages) {
-    const card = element("article", "message-card");
+    const card = element(
+      "article",
+      message.responsePolicy === "agent-response" ? "message-card agent-response" : "message-card",
+    );
     const header = element("div", "message-meta");
     header.append(
       element("strong", "", message.author),
@@ -43,9 +47,11 @@ function renderMessages(state) {
     const policy = element(
       "p",
       "message-policy",
-      message.assignedAgents.length > 0
-        ? `Assigned: ${message.assignedAgents.join(", ")} · everyone else receives the digest`
-        : "Observed by all · no response requested",
+      message.responsePolicy === "agent-response"
+        ? `${message.provider} · ${message.model} · visible to everyone`
+        : message.assignedAgents.length > 0
+          ? `Assigned: ${message.assignedAgents.join(", ")} · everyone else receives the digest`
+          : "Observed by all · no response requested",
     );
     card.append(header, body, policy);
     messageList.append(card);
@@ -79,14 +85,21 @@ function renderAgents(state) {
 
   for (const [agentKey, agent] of Object.entries(state.agents)) {
     const awareness = state.awareness[agentKey];
+    const adapter = state.adapters?.[agentKey];
     const card = element("article", "agent-card");
     const heading = element("div", "agent-heading");
+    const adapterReady = adapter?.status === "ready";
+    const stateLabel = awareness.willRespond
+      ? "assigned"
+      : adapterReady
+        ? "online"
+        : adapter?.status ?? awareness.contextLevel;
     heading.append(
       element("strong", "", agent.label),
       element(
         "span",
-        awareness.willRespond ? "agent-state active" : "agent-state",
-        awareness.willRespond ? "assigned" : awareness.contextLevel,
+        awareness.willRespond || adapterReady ? "agent-state active" : "agent-state",
+        stateLabel,
       ),
     );
     card.append(heading, element("p", "", agent.responsibility));
@@ -96,7 +109,7 @@ function renderAgents(state) {
 
 function renderRoute(state) {
   route.replaceChildren();
-  const latest = state.messages.at(-1);
+  const latest = [...state.messages].reverse().find((message) => message.routes.length > 0);
   if (!latest || latest.routes.length === 0) {
     route.append(element("p", "muted", "No agent task prepared."));
     return;
@@ -106,8 +119,11 @@ function renderRoute(state) {
     const card = element("article", "route-card");
     card.append(
       element("strong", "", `@${item.agent}`),
-      element("p", "", `${item.action} · ${item.mode}`),
+      element("p", "", `${item.action} · ${item.mode} · ${item.status ?? "unknown"}`),
     );
+    if (item.errorCode) {
+      card.append(element("p", "route-error", item.errorCode));
+    }
     if (item.payload?.title) {
       card.append(element("p", "route-title", item.payload.title));
     }
@@ -115,11 +131,20 @@ function renderRoute(state) {
   }
 }
 
+function renderRuntime(state) {
+  const online = Object.entries(state.adapters ?? {})
+    .filter(([, adapter]) => adapter.status === "ready")
+    .map(([agentKey]) => agentKey);
+  runtimeStatus.textContent =
+    online.length > 0 ? `${state.mode} · ${online.join(", ")} online` : state.mode;
+}
+
 function render(state) {
   renderMessages(state);
   renderDigest(state);
   renderAgents(state);
   renderRoute(state);
+  renderRuntime(state);
 }
 
 async function loadState() {
@@ -131,7 +156,7 @@ async function loadState() {
 
 composer.addEventListener("submit", async (event) => {
   event.preventDefault();
-  formStatus.textContent = "Posting…";
+  formStatus.textContent = "Posting and waiting for assigned agents…";
 
   try {
     const response = await fetch("/api/messages", {
@@ -146,7 +171,13 @@ composer.addEventListener("submit", async (event) => {
     const result = await response.json();
     if (!response.ok) throw new Error(result.error ?? "Could not post message.");
     messageInput.value = "";
-    formStatus.textContent = "Added to the shared context.";
+    const agentReplies = result.state.messages.filter(
+      (message) => message.inReplyTo === result.message.id,
+    );
+    formStatus.textContent =
+      agentReplies.length > 0
+        ? `${agentReplies.map((message) => message.author).join(", ")} replied.`
+        : "Added to shared context. Check the route status.";
     render(result.state);
   } catch (error) {
     formStatus.textContent = error.message;

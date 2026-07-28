@@ -14,3 +14,4 @@ D-012,workspace,Create restricted CORE Council Google Chat space,open,high,Found
 D-013,github,Configure Copilot and Codex task routing,open,medium,Codex,D-011|D-012,Stage 1,Dry-run GitHub payload approved before any agent task is created
 D-014,security,Approve Council identity privacy retention and budget controls,open,critical,Founder/Codex,D-011,Stage 0,Written approval covers access data classes retention secrets and spending limits
 D-015,collaboration,Connect external model adapters one at a time,blocked,high,Codex,D-014,Stage 1,Each adapter passes privacy cost routing and failure-mode tests
+D-016,collaboration,Validate Gemini relay with a local API key,in_progress,high,Founder/Codex,D-011|D-014,Stage 1,One tagged non-confidential message returns a visible Gemini response with usage metadata

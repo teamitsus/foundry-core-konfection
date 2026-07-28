@@ -19,7 +19,11 @@ Recommended initial settings:
 - external members disabled until reviewed;
 - apps limited to approved integrations;
 - one human manager;
-- `Core Relay` added only after dry-run validation.
+- `Core Relay` added only after local adapter validation.
+
+An incoming webhook is not a valid message-ingress mechanism. It can post into Google Chat but
+cannot receive user messages. Use an interactive Google Chat app endpoint or a Workspace Events
+subscription after authentication is implemented.
 
 ## Initial topics
 
@@ -73,6 +77,9 @@ After an authenticated entry surface is ready and verified:
 - preserve all Google Workspace MX, SPF and DKIM records;
 - add DMARC through a separately reviewed mail-security change;
 - keep the entry surface private until authentication is tested.
+
+Do not point ngrok, localtunnel or another public tunnel at port `4310`. The localhost prototype has
+no remote-user authentication and is not a safe Google Chat endpoint.
 
 ## Readiness gates
 

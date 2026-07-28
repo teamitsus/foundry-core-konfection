@@ -1,6 +1,6 @@
 # Core Council Architecture
 
-**Status:** Prototype / Pending integration approval
+**Status:** Local relay prototype / Gemini adapter implemented, pending local key
 
 ## Objective
 
@@ -24,7 +24,7 @@ A mention assigns responsibility. It does not control visibility.
 |---|---|---|
 | Founder | Priority and final approval | Google Chat user |
 | GPT | Product, brand and synthesis | External model adapter |
-| Gemini | Workspace and document analysis | External model adapter |
+| Gemini | Workspace and document analysis | Gemini Developer API adapter |
 | Grok | Finance, market and counter-analysis | External model adapter |
 | Codex | Architecture, implementation and automation | GitHub coding-agent task |
 | Copilot | GitHub research, issues, pull requests and reviews | GitHub agent task |
@@ -111,6 +111,28 @@ Only one coding agent may own writes for an issue. Another agent may review the 
 
 The prototype only prepares a payload. It does not create an issue or start an agent session.
 
+## Current Gemini adapter
+
+The first live provider slice is outbound-only:
+
+1. a user posts a message containing `@gemini`;
+2. Core Relay prepares the assigned message and bounded shared digest;
+3. the server calls Gemini using the official `@google/genai` SDK;
+4. Gemini's answer is stored as an agent response visible to the whole room.
+
+The adapter is disabled unless all of these are true:
+
+- `CORE_COUNCIL_MODE=local-relay`;
+- `CORE_COUNCIL_EXTERNAL_ADAPTERS` contains `gemini`;
+- `GEMINI_API_KEY` or `GOOGLE_API_KEY` is available only to the server.
+
+The default model is the stable `gemini-2.5-flash`. Provider failures are reduced to safe error
+codes, and no credential value is returned to the browser or log.
+
+The unpaid Gemini API tier can use submitted content to improve Google products. Confidential
+supplier, customer, payment, credential and unreleased commercial data must remain blocked until
+an approved paid privacy boundary exists.
+
 ## Google Chat observation
 
 Two implementation paths remain:
@@ -149,12 +171,18 @@ Limitations:
 
 Start with Stage A. Move to Stage B only after the room proves useful.
 
+An incoming Google Chat webhook cannot receive user messages; it can only post messages into Chat.
+Interactive message ingress requires a configured Google Chat app interaction endpoint or a
+Workspace Events subscription. Do not expose the unauthenticated localhost server through ngrok or
+another tunnel.
+
 ## Cost boundary
 
 - Google Chat and the room use the existing Workspace subscription.
 - Untagged messages do not invoke a model.
 - Model fan-out requires an explicit `@council` instruction.
-- External model adapters remain disabled until separate API budgets and privacy rules are approved.
+- Gemini is opt-in per environment; the other external adapters remain disabled until separate API
+  budgets and privacy rules are approved.
 - Copilot and Codex agent work must respect AI-credit and GitHub Actions budgets.
 
 ## Security boundary
@@ -176,7 +204,8 @@ The current prototype:
 
 - binds only to localhost;
 - stores state only in memory;
-- uses deterministic summaries;
-- does not connect to Google, GitHub, Notion or model APIs;
+- uses deterministic shared summaries;
+- can call Gemini only when explicitly enabled with a server-side key;
+- does not connect to Google Chat, GitHub writes or Notion;
 - does not provide production authentication;
 - must not be exposed through `chat.cor3us.com`.

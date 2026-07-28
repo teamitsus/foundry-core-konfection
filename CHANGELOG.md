@@ -37,3 +37,5 @@
 - Dry-run Copilot and Codex GitHub task payloads
 - Council architecture and Google Chat bootstrap notes
 - Automated relay tests in repository quality CI
+- Opt-in Gemini Developer API adapter with real room replies
+- Safe provider status and error reporting without exposing credentials
