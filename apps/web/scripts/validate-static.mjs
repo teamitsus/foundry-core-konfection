@@ -8,8 +8,11 @@ const requiredText = [
   "core",
   "an understatement.",
   "Stil içeriden başlar.",
-  "İlk koleksiyon hazırlanıyor.",
+  "İlk koleksiyon hazırlanıyor",
   "pıt pıt kapalı",
+  "Core Fabric Index",
+  "Fit Lab",
+  "Second Line System",
 ];
 
 for (const text of requiredText) {

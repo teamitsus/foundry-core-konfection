@@ -3,9 +3,8 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "core — an understatement.",
-  description:
-    "core is preparing its first collection. Stil içeriden başlar.",
+  title: "core — Stil içeriden başlar.",
+  description: "core erkek iç giyim. Essential. Functional. Desirable.",
   applicationName: "core",
   robots: {
     index: false,
@@ -14,8 +13,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  colorScheme: "light",
-  themeColor: "#f1ede5",
+  colorScheme: "dark",
+  themeColor: "#090a0a",
   width: "device-width",
   initialScale: 1,
 };
